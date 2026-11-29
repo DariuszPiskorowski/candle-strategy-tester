@@ -639,7 +639,7 @@ function Index() {
                     {result.entrySignal.signal}
                   </div>
                   {typeof result.entrySignal.atr === 'number' && (
-                    <div className="text-muted-foreground">ATR {result.entrySignal.atr.toFixed(dec)}</div>
+                    <div className="text-muted-foreground">ATR {result.entrySignal.atr.toFixed(3)}</div>
                   )}
                 </div>
               ) : result?.status && <div className="text-foreground">{result.status}</div>}
