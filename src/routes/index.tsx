@@ -638,6 +638,9 @@ function Index() {
                   <div className={result.entrySignal.signal === 'BUY' ? 'font-semibold text-bull' : result.entrySignal.signal === 'SELL' ? 'font-semibold text-bear' : 'font-semibold text-signal-neutral'}>
                     {result.entrySignal.signal}
                   </div>
+                  {typeof result.entrySignal.atr === 'number' && (
+                    <div className="text-muted-foreground">ATR {result.entrySignal.atr.toFixed(dec)}</div>
+                  )}
                 </div>
               ) : result?.status && <div className="text-foreground">{result.status}</div>}
             </div>

@@ -38,3 +38,10 @@ for (const [key, blocker] of [['hasData','noData'], ['inWindow','outsideWindow']
   assert.equal(r.signal, 'CZEKAJ');
   assert.deepEqual(r.common, [blocker]);
 });
+test('the current ATR value is carried through to the panel', () => {
+  assert.equal(entrySignal(ready, ready, {...context, atr:2.34}).atr, 2.34);
+});
+test('ATR is omitted when the engine has no finite value', () => {
+  assert.ok(!('atr' in entrySignal(ready, ready, context)));
+  assert.ok(!('atr' in entrySignal(ready, ready, {...context, atr:NaN})));
+});

@@ -12,11 +12,12 @@ export type EntrySignal = {
   common: ('noData' | 'outsideWindow' | 'accountBusy')[];
   buy: EntryBlocker[];
   sell: EntryBlocker[];
+  atr?: number;
 };
 
 /** Read-only entry assessment; never submits or changes orders. */
 export function entrySignal(buy: EntrySideState, sell: EntrySideState, context: {
-  hasData: boolean; inWindow: boolean; accountBusy: boolean;
+  hasData: boolean; inWindow: boolean; accountBusy: boolean; atr?: number | undefined;
 }): EntrySignal {
   const blockers = (side: EntrySideState): EntryBlocker[] => {
     if (!side.enabled) return ['disabled'];
@@ -34,5 +35,7 @@ export function entrySignal(buy: EntrySideState, sell: EntrySideState, context: 
     ...(context.accountBusy ? ['accountBusy' as const] : []),
   ];
   const long = blockers(buy), short = blockers(sell);
-  return { signal: common.length ? 'CZEKAJ' : !long.length ? 'BUY' : !short.length ? 'SELL' : 'CZEKAJ', common, buy: long, sell: short };
+  const result: EntrySignal = { signal: common.length ? 'CZEKAJ' : !long.length ? 'BUY' : !short.length ? 'SELL' : 'CZEKAJ', common, buy: long, sell: short };
+  if (context.atr !== undefined && Number.isFinite(context.atr)) result.atr = context.atr;
+  return result;
 }
