@@ -41,6 +41,18 @@ for (const [key, blocker] of [['hasData','noData'], ['inWindow','outsideWindow']
 test('the current ATR value is carried through to the panel', () => {
   assert.equal(entrySignal(ready, ready, {...context, atr:2.34}).atr, 2.34);
 });
+test('an active SHORT without an exit signal is held, even if daily HA blocks new entries', () => {
+  const r = entrySignal({...ready, ha4h:false}, {...ready, dailyHa:false}, {...context, accountBusy:true, holdSide:'SELL'});
+  assert.equal(r.signal, 'TRZYMAJ SHORT');
+  assert.deepEqual(r.sell, ['dailyHa']);
+});
+test('an active LONG without an exit signal is held', () => {
+  assert.equal(entrySignal(ready, ready, {...context, accountBusy:true, holdSide:'BUY'}).signal, 'TRZYMAJ LONG');
+});
+test('a hold assessment cannot appear on an empty account or without confirmed data', () => {
+  assert.equal(entrySignal(ready, ready, {...context, holdSide:'SELL'}).signal, 'BUY');
+  assert.equal(entrySignal(ready, ready, {...context, hasData:false, accountBusy:true, holdSide:'SELL'}).signal, 'CZEKAJ');
+});
 test('ATR is omitted when the engine has no finite value', () => {
   assert.ok(!('atr' in entrySignal(ready, ready, context)));
   assert.ok(!('atr' in entrySignal(ready, ready, {...context, atr:NaN})));

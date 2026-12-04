@@ -8,7 +8,7 @@ export type EntrySideState = {
   quantity: number;
 };
 export type EntrySignal = {
-  signal: 'BUY' | 'SELL' | 'CZEKAJ';
+  signal: 'BUY' | 'SELL' | 'CZEKAJ' | 'TRZYMAJ SHORT' | 'TRZYMAJ LONG';
   common: ('noData' | 'outsideWindow' | 'accountBusy')[];
   buy: EntryBlocker[];
   sell: EntryBlocker[];
@@ -18,6 +18,7 @@ export type EntrySignal = {
 /** Read-only entry assessment; never submits or changes orders. */
 export function entrySignal(buy: EntrySideState, sell: EntrySideState, context: {
   hasData: boolean; inWindow: boolean; accountBusy: boolean; atr?: number | undefined;
+  holdSide?: 'BUY' | 'SELL' | undefined;
 }): EntrySignal {
   const blockers = (side: EntrySideState): EntryBlocker[] => {
     if (!side.enabled) return ['disabled'];
@@ -35,7 +36,8 @@ export function entrySignal(buy: EntrySideState, sell: EntrySideState, context: 
     ...(context.accountBusy ? ['accountBusy' as const] : []),
   ];
   const long = blockers(buy), short = blockers(sell);
-  const result: EntrySignal = { signal: common.length ? 'CZEKAJ' : !long.length ? 'BUY' : !short.length ? 'SELL' : 'CZEKAJ', common, buy: long, sell: short };
+  const holding = context.hasData && context.inWindow && context.accountBusy && context.holdSide;
+  const result: EntrySignal = { signal: holding ? holding === 'SELL' ? 'TRZYMAJ SHORT' : 'TRZYMAJ LONG' : common.length ? 'CZEKAJ' : !long.length ? 'BUY' : !short.length ? 'SELL' : 'CZEKAJ', common, buy: long, sell: short };
   if (context.atr !== undefined && Number.isFinite(context.atr)) result.atr = context.atr;
   return result;
 }

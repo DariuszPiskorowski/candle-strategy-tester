@@ -132,7 +132,8 @@ export function runSolHa4LS(candles: Candle[], p: Record<string, number|string|b
       dailyHa:!bool('useDayS',true)||(j>=0&&dayS[j]===false),
       range:bool('useRngS',true)&&j>=0&&rangeS.inRange[j], afterStop:waitS,
       quantity:j>=0?positionQty(cash,candles[j].close,num('targetS',1.5),leverage,num('qtyStep',0.1),num('minQty',0.1)):0,
-    },{hasData:j>=0,inWindow:j>=0&&candles[j].time>=start,accountBusy:pos!==null,atr:j>=0?atr[j]:undefined}):undefined,
+    },{hasData:j>=0,inWindow:j>=0&&candles[j].time>=start,accountBusy:pos!==null,atr:j>=0?atr[j]:undefined,
+      holdSide:pos&&pending?.kind!=='exit'?pos.side:undefined}):undefined,
     latestSignals:bool('showTable',true)?[
       {name:'HA 4H — BUY',signal:j<0?'BRAK DANYCH':greenL[j]?'BUY':'SELL'},
       {name:'HA 4H — SELL',signal:j<0?'BRAK DANYCH':greenS[j]?'BUY':'SELL'},

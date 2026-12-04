@@ -42,6 +42,8 @@ test('SELL is a derivative: price decline earns USDC without buying or holding s
  assert.equal(open.stats.positionSide,'SELL');assert.equal(open.stats.suiBalance,0);
  assert.ok(Math.abs(open.derivatives.unrealizedPnl-300)<1e-8);assert.ok(Math.abs(open.stats.totalUsdc-1299.25)<1e-8);
  assert.equal(open.derivatives.fundingIncluded,false);
+ assert.equal(open.entrySignal.signal,'TRZYMAJ SHORT');
+ assert.equal(run(cs.slice(0,4),{useLong:false,useShort:true}).entrySignal.signal,'CZEKAJ');
 });
 test('one account cannot reverse on the candle that generates an exit',()=>{
  const cs=[bar(0,100,100),bar(1,100,110),bar(2,115,120),bar(3,120,80),bar(4,75,70),bar(5,70,65)];

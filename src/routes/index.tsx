@@ -635,7 +635,7 @@ function Index() {
               )}
               {result?.entrySignal ? (
                 <div aria-label="Sygnał wejścia strategii" className="mt-1 max-w-64 whitespace-normal">
-                  <div className={result.entrySignal.signal === 'BUY' ? 'font-semibold text-bull' : result.entrySignal.signal === 'SELL' ? 'font-semibold text-bear' : 'font-semibold text-signal-neutral'}>
+                  <div className={result.entrySignal.signal === 'BUY' || result.entrySignal.signal === 'TRZYMAJ LONG' ? 'font-semibold text-bull' : result.entrySignal.signal === 'SELL' || result.entrySignal.signal === 'TRZYMAJ SHORT' ? 'font-semibold text-bear' : 'font-semibold text-signal-neutral'}>
                     {result.entrySignal.signal}
                   </div>
                   {typeof result.entrySignal.atr === 'number' && (
